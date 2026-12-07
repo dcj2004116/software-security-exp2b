@@ -1,0 +1,6 @@
+# 统一源码为 LF 行尾，避免 Linux 上 shebang / 编译受 CRLF 影响
+*.c   text eol=lf
+*.py  text eol=lf
+*.sh  text eol=lf
+Makefile text eol=lf
+*.md  text eol=lf

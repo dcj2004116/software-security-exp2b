@@ -1,0 +1,36 @@
+# 实验二B：堆内存溢出的利用（Linux glibc ptmalloc2）
+
+杜晨洁 202628013229146
+
+本仓库包含实验二B的两部分源码：
+
+```
+├── part1_unsorted_bin_attack/   # 复现 Unsorted Bin Attack（glibc 2.23 + 2.31 对比）
+└── part2_challenge/             # 自出题 heap_store + 完整 exploit
+```
+
+## 环境要求
+
+- Linux（推荐 Ubuntu 20.04，glibc 2.31）
+- `gcc`、`python3`、`pwntools`（`pip3 install pwntools`）
+
+## Part 1：Unsorted Bin Attack 复现
+
+```bash
+cd part1_unsorted_bin_attack
+make                 # 编译 unsorted_attack
+python3 exp.py       # 用打包的 glibc 2.23 loader 运行并验证攻击
+```
+
+说明：naive unsorted bin attack 在 glibc 2.23 上可复现；glibc ≥ 2.28 因新增双重链表校验被拦截，详见 report 2.3 节。
+
+## Part 2：自出题 heap_store
+
+```bash
+cd part2_challenge
+make                 # 编译 challenge
+python3 exp.py       # 运行 exploit，最终拿到 shell
+```
+
+利用链：unsorted bin 泄露 libc → tcache poisoning（UAF）→ `__free_hook`→`system`→`free("/bin/sh")`。
+详细解析见 report 第三部分。
