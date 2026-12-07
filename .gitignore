@@ -1,0 +1,8 @@
+# 编译产物
+*.o
+part1_unsorted_bin_attack/unsorted_attack
+part2_challenge/challenge
+
+# Python
+__pycache__/
+*.pyc
