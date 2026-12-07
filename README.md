@@ -28,9 +28,10 @@ python3 exp.py       # 用打包的 glibc 2.23 loader 运行并验证攻击
 
 ```bash
 cd part2_challenge
-make                 # 编译 challenge
-python3 exp.py       # 运行 exploit，最终拿到 shell
+make                          # 编译 challenge
+python3 exp.py                # 路径 A：UAF 完成 tcache poisoning
+python3 exp_heapoverflow.py   # 路径 B：堆溢出完成 tcache poisoning
 ```
 
-利用链：unsorted bin 泄露 libc → tcache poisoning（UAF）→ `__free_hook`→`system`→`free("/bin/sh")`。
+两条利用链殊途同归：unsorted bin 泄露 libc → tcache poisoning → `__free_hook`→`system`→`free("/bin/sh")`。
 详细解析见 report 第三部分。
