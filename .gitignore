@@ -10,3 +10,5 @@ __pycache__/
 # core dumps
 core.*
 core
+part1_unsorted_bin_attack/large_bin_attack
+part1_unsorted_bin_attack/lb23dbg

@@ -14,15 +14,16 @@
 - Linux（推荐 Ubuntu 20.04，glibc 2.31）
 - `gcc`、`python3`、`pwntools`（`pip3 install pwntools`）
 
-## Part 1：Unsorted Bin Attack 复现
+## Part 1：Unsorted Bin Attack + Large Bin Attack 复现
 
 ```bash
 cd part1_unsorted_bin_attack
-make                 # 编译 unsorted_attack
-python3 exp.py       # 用打包的 glibc 2.23 loader 运行并验证攻击
+make                       # 编译 unsorted_attack 与 large_bin_attack
+python3 exp.py             # Unsorted Bin Attack（glibc 2.23 loader 运行验证）
+python3 exp_large_bin.py   # Large Bin Attack（glibc 2.23 loader 运行验证）
 ```
 
-说明：naive unsorted bin attack 在 glibc 2.23 上可复现；glibc ≥ 2.28 因新增双重链表校验被拦截，详见 report 2.3 节。
+说明：两类攻击的 naive 版均需 glibc 2.23 复现；glibc ≥ 2.28/2.30 因新增链表完整性校验被拦截，详见 report 2.4 节。
 
 ## Part 2：自出题 heap_store
 
