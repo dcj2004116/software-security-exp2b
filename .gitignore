@@ -6,3 +6,7 @@ part2_challenge/challenge
 # Python
 __pycache__/
 *.pyc
+
+# core dumps
+core.*
+core
